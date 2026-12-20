@@ -426,7 +426,9 @@ backend запущен как systemd-сервис. Файлы-примеры л
    затем подключить [`deploy/nginx-buyer-cabinet.conf`](deploy/nginx-buyer-cabinet.conf)
    (с заменой домена) и выполнить `nginx -t && systemctl reload nginx`.
    HTTP-сервер оставляет доступным `/.well-known/acme-challenge/` для
-   автоматического продления.
+   автоматического продления. Чтобы nginx подхватывал обновлённый сертификат,
+   установите [`deploy/reload-nginx-on-renew.sh`](deploy/reload-nginx-on-renew.sh)
+   в `/etc/letsencrypt/renewal-hooks/deploy/`.
 
 Обновление приложения на VPS:
 
