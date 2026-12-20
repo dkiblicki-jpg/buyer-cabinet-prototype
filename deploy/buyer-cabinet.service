@@ -1,0 +1,24 @@
+[Unit]
+Description=Buyer cabinet prototype (Fastify + SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=buyer-cabinet
+Group=buyer-cabinet
+WorkingDirectory=/opt/buyer-cabinet
+EnvironmentFile=/etc/buyer-cabinet.env
+ExecStart=/opt/node24/bin/node /opt/buyer-cabinet/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/buyer-cabinet
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

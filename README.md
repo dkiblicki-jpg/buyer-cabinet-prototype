@@ -5,9 +5,12 @@
 самостоятельный backend с API, SQLite и генерацией PDF, а интерфейс переработан
 в визуальном языке [plazma-online.ru](https://plazma-online.ru/).
 
-- **Демо:** `DEMO_URL_PLACEHOLDER`
+- **Демо (VPS, полный стек):** <https://buyer-cabinet.109-172-117-50.sslip.io/>
+- **Фронтенд на GitHub Pages:** <https://dkiblicki-jpg.github.io/buyer-cabinet-prototype/>
+  (использует API, развёрнутый на VPS)
 - **Исходный код:** <https://github.com/dkiblicki-jpg/buyer-cabinet-prototype>
-- **API:** `API_URL_PLACEHOLDER`
+- **API:** <https://buyer-cabinet.109-172-117-50.sslip.io/api>
+- **Health-check:** <https://buyer-cabinet.109-172-117-50.sslip.io/api/health>
 
 Все реквизиты, статусы, даты и документы в прототипе учебные. Счёт не
 предназначен для реальных платежей.
@@ -27,6 +30,22 @@
 Сценарий «Предложение готово» — требуется действие покупателя:
 
 ![Десктоп: предложение готово, итог 136 546 ₽, нужен ответ покупателя](docs/screenshots/desktop-proposal.png)
+
+## Демо-сценарии
+
+Переключатель в тёмной полосе сверху меняет сценарий через
+`POST /api/orders/853933/scenario` и обновляет URL. Состояние хранится в SQLite
+на сервере и общее для всех посетителей витрины — это демонстрационный
+переключатель, а не пользовательская сессия.
+
+| Сценарий | Прямая ссылка на VPS | Что показывает |
+| --- | --- | --- |
+| Подбираем товары | <https://buyer-cabinet.109-172-117-50.sslip.io/> | 9 из 10, итог **131 786 ₽**, предварительный счёт |
+| Заявка получена | <https://buyer-cabinet.109-172-117-50.sslip.io/?scenario=received> | 0 из 10, итог не рассчитан, счёта нет |
+| Предложение готово | <https://buyer-cabinet.109-172-117-50.sslip.io/?scenario=proposal> | 10 из 10, итог **136 546 ₽**, требуется действие |
+| Передано поставщику | <https://buyer-cabinet.109-172-117-50.sslip.io/?scenario=in_progress> | 10 из 10, оплата получена |
+
+Те же сценарии доступны на GitHub Pages с теми же query-параметрами.
 
 ## Что видит покупатель
 
@@ -300,8 +319,10 @@ PT Sans лежат в [`scripts/fonts`](scripts/fonts) и подключаютс
 ├── scripts/fonts/             # PT Sans для PDF (OFL)
 ├── materials/                 # исходные данные задания
 ├── docs/screenshots/          # скриншоты для README
+├── deploy/                   # systemd, nginx, env и Caddyfile
 ├── Dockerfile
 ├── docker-compose.yml
+├── docker-compose.prod.yml
 ├── Procfile
 └── .github/workflows/deploy.yml
 ```
@@ -375,28 +396,67 @@ docker compose up --build
 
 ## Публикация
 
-Backend — обычный Node.js-сервис с Dockerfile. Для публикации подходит VPS или
-PaaS с Node.js 24 / Docker. Порядок для VPS:
+Сейчас прототип развёрнут в двух местах:
 
-1. Направить A-запись домена на IP сервера.
-2. Установить Docker и Docker Compose.
-3. Склонировать репозиторий и выполнить `docker compose up -d --build`.
-4. Поставить перед контейнером reverse proxy с автоматическим HTTPS. Пример
-   Caddyfile:
+- **VPS:** <https://buyer-cabinet.109-172-117-50.sslip.io/> — Node.js 24,
+  systemd, nginx, Let's Encrypt и SQLite. Этот же адрес отдаёт API;
+- **GitHub Pages:** <https://dkiblicki-jpg.github.io/buyer-cabinet-prototype/> —
+  статический фронтенд, который обращается к API на VPS.
 
-   ```caddy
-   demo.example.com {
-       reverse_proxy 127.0.0.1:8787
-   }
-   ```
+### VPS: Node.js + systemd + nginx
 
-5. Указать в `CORS_ORIGIN` адрес фронтенда (если он раздаётся отдельно), а для
-   GitHub Pages — собирать фронтенд с `VITE_API_BASE_URL`, указывающим на
-   HTTPS-адрес API.
+Текущий VPS работает на Ubuntu 24.04. Docker на нём не установлен, поэтому
+backend запущен как systemd-сервис. Файлы-примеры лежат в [`deploy/`](deploy/).
 
-Конкретный адрес текущего демо и фактические шаги публикации будут указаны
-после развёртывания на VPS. Переменные с паролями и SSH-ключи в репозиторий не
-попадают.
+1. Установить Node.js 24 в `/opt/node24`, создать системного пользователя
+   `buyer-cabinet` и каталог `/var/lib/buyer-cabinet` для SQLite.
+2. Склонировать репозиторий в `/opt/buyer-cabinet`, выполнить
+   `PATH=/opt/node24/bin:$PATH npm ci` и
+   `PATH=/opt/node24/bin:$PATH npm run build`.
+3. Создать `/etc/buyer-cabinet.env` по образцу
+   [`deploy/buyer-cabinet.env.example`](deploy/buyer-cabinet.env.example).
+   В текущем демо `CORS_ORIGIN=https://dkiblicki-jpg.github.io`, чтобы
+   страница GitHub Pages могла обращаться к API.
+4. Установить [`deploy/buyer-cabinet.service`](deploy/buyer-cabinet.service) в
+   `/etc/systemd/system/`, выполнить `systemctl daemon-reload` и
+   `systemctl enable --now buyer-cabinet`.
+5. Направить домен на IP сервера. Для демо использован
+   `buyer-cabinet.109-172-117-50.sslip.io`: этот домен резолвится в IP VPS.
+6. Выпустить сертификат через `certbot certonly --webroot -w /var/www/letsencrypt -d <домен>`,
+   затем подключить [`deploy/nginx-buyer-cabinet.conf`](deploy/nginx-buyer-cabinet.conf)
+   (с заменой домена) и выполнить `nginx -t && systemctl reload nginx`.
+   HTTP-сервер оставляет доступным `/.well-known/acme-challenge/` для
+   автоматического продления.
+
+Обновление приложения на VPS:
+
+```bash
+cd /opt/buyer-cabinet
+git fetch origin main && git reset --hard origin/main
+PATH=/opt/node24/bin:$PATH npm ci
+PATH=/opt/node24/bin:$PATH npm run build
+systemctl restart buyer-cabinet
+```
+
+Для площадок с Docker есть альтернатива: [`docker-compose.prod.yml`](docker-compose.prod.yml)
+поднимает приложение и Caddy с автоматическим HTTPS:
+
+```bash
+APP_DOMAIN=demo.example.com CORS_ORIGIN=https://example.github.io \
+  docker compose -f docker-compose.prod.yml up -d --build
+```
+
+### GitHub Pages
+
+Фронтенд собирается с абсолютным адресом API. В настройках репозитория
+**Settings → Secrets and variables → Actions → Variables** добавлена переменная
+`VITE_API_BASE_URL=https://buyer-cabinet.109-172-117-50.sslip.io/api`.
+Workflow [`deploy.yml`](.github/workflows/deploy.yml) при пуше в `main`
+проверяет типы, запускает тесты, собирает фронтенд и публикует `dist`.
+Если переменная не задана, сборка останавливается с понятной ошибкой, чтобы не
+опубликовать страницу с неработающим `/api`.
+
+Пароли, SSH-ключи и другие секреты в репозиторий не попадают.
 
 ## Проверка
 
