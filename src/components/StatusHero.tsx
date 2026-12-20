@@ -1,82 +1,43 @@
-import {
-  STAGES,
-  formatKopecks,
-  getPublicInvoiceUrl,
-  pluralizeRu,
-  type ScenarioView,
-} from '../domain/order';
+import { invoiceDownloadUrl } from '../api/client';
+import type { OrderView } from '../api/types';
 import { Icon } from './Icon';
 import { Timeline } from './Timeline';
 
 interface StatusHeroProps {
-  view: ScenarioView;
+  view: OrderView;
 }
 
 export function StatusHero({ view }: StatusHeroProps) {
-  const {
-    scenario,
-    currentStage,
-    stageIndex,
-    matchedCount,
-    pendingCount,
-    totalCount,
-    totalKopecks,
-    invoice,
-    copy,
-  } = view;
-
-  const hasEvaluated = matchedCount > 0;
-  const hasPending = pendingCount > 0;
-  const progress = totalCount === 0 ? 0 : Math.round((matchedCount / totalCount) * 100);
-
-  const summaryLabel = hasEvaluated && hasPending ? 'Итог по подобранным позициям' : 'Итог по заявке';
-  const summaryAmount = hasEvaluated ? formatKopecks(totalKopecks) : 'Пока не рассчитан';
-  const summaryBadge = hasPending && hasEvaluated ? 'Предварительно' : null;
-
-  let summaryNote: string;
-  if (!hasEvaluated) {
-    summaryNote = 'Сумма появится, когда мы подберём товары.';
-  } else if (hasPending) {
-    const pendingWord = pluralizeRu(pendingCount, 'позиция', 'позиции', 'позиций');
-    summaryNote = `Ещё ${pendingCount} ${pendingWord} в работе — итог может измениться.`;
-  } else {
-    summaryNote = 'Итог окончательный: все позиции подобраны.';
-  }
-
-  const invoiceButtonLabel =
-    invoice?.kind === 'preliminary'
-      ? 'Скачать предварительный счёт'
-      : invoice
-        ? 'Скачать счёт PDF'
-        : 'Счёт ещё не сформирован';
+  const { summary, invoice, processing, stage } = view;
 
   return (
     <section
-      className={`status-hero status-hero--${scenario}`}
+      id="status"
+      className={`status-hero status-hero--${view.scenario}`}
       aria-labelledby="status-title"
     >
       <div className="status-hero__content">
         <div className="status-hero__kicker-row">
-          <span className="eyebrow eyebrow--light">Обработка заявки</span>
+          <span className="eyebrow">Обработка заявки</span>
           <span className="stage-counter">
-            Этап {stageIndex + 1} из {STAGES.length}
+            Этап {stage.index + 1} из {stage.total}
           </span>
         </div>
 
         <h2 id="status-title" className="status-hero__title">
-          {currentStage.label}
+          {stage.current.label}
         </h2>
 
-        <p className="status-hero__description">{copy.description}</p>
+        <p className="status-hero__description">{processing.description}</p>
 
-        {copy.requiresAction ? (
+        {processing.requiresAction ? (
           <div className="action-note action-note--required">
             <span className="action-note__icon" aria-hidden="true">
               <Icon name="warning" size={20} />
             </span>
             <div className="action-note__copy">
               <strong>Нужно ваше действие</strong>
-              <span>{copy.actionText}</span>
+              <span>{processing.actionText}</span>
             </div>
           </div>
         ) : (
@@ -86,38 +47,46 @@ export function StatusHero({ view }: StatusHeroProps) {
             </span>
             <div className="action-note__copy">
               <strong>От вас ничего не требуется</strong>
-              <span>{copy.buyerNote}</span>
+              <span>{processing.buyerNote}</span>
             </div>
           </div>
         )}
 
         <div className="status-hero__next">
           <span className="status-hero__next-label">Что дальше</span>
-          <p>{copy.nextStep}</p>
+          <p>{processing.nextStep}</p>
         </div>
       </div>
 
       <aside className="summary-card" aria-label="Итог и счёт">
         <div className="summary-card__top">
-          <span className="summary-card__label">{summaryLabel}</span>
-          {summaryBadge && (
-            <span className="badge badge--warning">{summaryBadge}</span>
+          <span className="summary-card__label">{summary.label}</span>
+          {summary.badge && (
+            <span
+              className={`badge ${
+                summary.badgeTone === 'warning'
+                  ? 'badge--warning'
+                  : 'badge--success'
+              }`}
+            >
+              {summary.badge}
+            </span>
           )}
         </div>
 
         <div
           className={`summary-card__amount${
-            hasEvaluated ? '' : ' summary-card__amount--empty'
+            summary.hasEvaluated ? '' : ' summary-card__amount--empty'
           }`}
         >
-          {summaryAmount}
+          {summary.amountText}
         </div>
 
         <div className="summary-card__progress">
           <div className="summary-card__progress-meta">
             <span>Подобрано</span>
             <strong>
-              {matchedCount} из {totalCount}
+              {summary.matchedCount} из {summary.totalCount}
             </strong>
           </div>
           <div
@@ -125,25 +94,25 @@ export function StatusHero({ view }: StatusHeroProps) {
             role="progressbar"
             aria-label="Подобрано позиций"
             aria-valuemin={0}
-            aria-valuemax={totalCount}
-            aria-valuenow={matchedCount}
-            aria-valuetext={`Подобрано ${matchedCount} из ${totalCount}`}
+            aria-valuemax={summary.totalCount}
+            aria-valuenow={summary.matchedCount}
+            aria-valuetext={`Подобрано ${summary.matchedCount} из ${summary.totalCount}`}
           >
-            <span style={{ width: `${progress}%` }} />
+            <span style={{ width: `${summary.progressPercent}%` }} />
           </div>
         </div>
 
-        <p className="summary-card__note">{summaryNote}</p>
+        <p className="summary-card__note">{summary.note}</p>
 
         <div className="summary-card__actions">
           {invoice ? (
             <a
               className="button button--primary summary-card__button"
-              href={getPublicInvoiceUrl(invoice.file)}
+              href={invoiceDownloadUrl(view.number)}
               download={invoice.downloadName}
             >
               <Icon name="download" size={18} />
-              <span>{invoiceButtonLabel}</span>
+              <span>{invoice.downloadLabel}</span>
             </a>
           ) : (
             <button
@@ -152,7 +121,7 @@ export function StatusHero({ view }: StatusHeroProps) {
               disabled
             >
               <Icon name="download" size={18} />
-              <span>{invoiceButtonLabel}</span>
+              <span>Счёт ещё не сформирован</span>
             </button>
           )}
 
@@ -165,7 +134,7 @@ export function StatusHero({ view }: StatusHeroProps) {
       </aside>
 
       <div className="status-hero__timeline">
-        <Timeline currentIndex={stageIndex} />
+        <Timeline stages={stage.stages} />
       </div>
     </section>
   );

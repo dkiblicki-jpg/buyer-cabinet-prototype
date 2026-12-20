@@ -1,15 +1,15 @@
 .invoice-box {
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px solid #e7e0d1;
-  border-radius: 16px;
-  background: var(--surface-soft);
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #e8e8e8;
+  border-radius: var(--radius-btn);
+  background: var(--bg-soft);
 }
 
 .invoice-box__head {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 11px;
 }
 
 .invoice-box__icon {
@@ -18,9 +18,9 @@
   width: 38px;
   height: 38px;
   place-items: center;
-  border-radius: 12px;
-  background: var(--brand-tint);
-  color: var(--brand);
+  border-radius: var(--radius-btn);
+  background: var(--red-tint);
+  color: var(--red);
 }
 
 .invoice-box__identity {
@@ -33,12 +33,12 @@
 .invoice-box__identity strong {
   color: var(--ink);
   font-size: 14px;
-  font-weight: 620;
+  font-weight: 600;
   line-height: 1.35;
 }
 
 .invoice-box__identity span {
-  color: var(--ink-muted);
+  color: #6b6b6b;
   font-size: 11.5px;
   line-height: 1.4;
 }
@@ -46,15 +46,13 @@
 .invoice-box__tag {
   flex: none;
   margin-left: auto;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: #f1eee6;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f1f1f1;
+  color: #666;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -64,25 +62,25 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .invoice-box__button {
   flex: 1 1 200px;
-  min-height: 46px;
+  min-height: 44px;
   font-size: 14px;
 }
 
 .invoice-empty {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px dashed #d5ccba;
-  border-radius: 16px;
-  background: var(--surface-soft);
-  color: var(--ink-muted);
+  gap: 11px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--bg-soft);
+  color: #6b6b6b;
 }
 
 .invoice-empty__icon {
@@ -91,9 +89,9 @@
   width: 38px;
   height: 38px;
   place-items: center;
-  border-radius: 12px;
-  background: #f1eee6;
-  color: var(--ink-muted);
+  border-radius: var(--radius-btn);
+  background: #f1f1f1;
+  color: #6b6b6b;
 }
 
 .invoice-empty div {
@@ -104,9 +102,9 @@
 }
 
 .invoice-empty strong {
-  color: var(--ink-soft);
+  color: #555;
   font-size: 13.5px;
-  font-weight: 620;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -119,8 +117,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
-  color: var(--success);
+  margin-top: 14px;
+  color: var(--green);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -131,19 +129,19 @@
 }
 
 .payer-card__name {
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--ink);
   font-size: 19px;
-  font-weight: 620;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .requisites {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px 24px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .requisites__item {
@@ -155,13 +153,12 @@
 }
 
 .requisites__item dt {
-  margin-bottom: 5px;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  margin-bottom: 4px;
+  color: #6b6b6b;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -173,17 +170,10 @@
   overflow-wrap: break-word;
 }
 
-.requisites__item:nth-child(1) dd,
-.requisites__item:nth-child(2) dd {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
-
 .requisites__item a {
-  color: var(--brand);
+  color: var(--red);
   text-decoration: underline;
-  text-decoration-color: rgba(21, 84, 63, 0.3);
+  text-decoration-color: rgba(227, 6, 19, 0.3);
   text-underline-offset: 3px;
 }
 
@@ -193,14 +183,14 @@
 
 .payer-card__note {
   align-items: flex-start;
-  margin-top: 20px;
-  padding: 12px 14px;
-  border: 1px solid #ecd9bb;
-  border-radius: 12px;
-  background: var(--amber-tint);
-  color: var(--amber-ink);
+  margin-top: 18px;
+  padding: 11px 13px;
+  border: 1px solid #efdcac;
+  border-radius: var(--radius-btn);
+  background: #fff8e6;
+  color: #654e08;
 }
 
 .payer-card__note .icon {
-  color: var(--amber-strong);
+  color: #a06e00;
 }

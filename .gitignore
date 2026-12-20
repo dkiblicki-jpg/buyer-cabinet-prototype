@@ -2,6 +2,12 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Локальная SQLite-база и файлы, создаваемые сервером
+/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 .DS_Store
 Thumbs.db
 *.tsbuildinfo

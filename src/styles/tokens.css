@@ -1,52 +1,42 @@
 :root {
   color-scheme: light;
 
-  --font-sans: 'Golos Text Variable', 'Golos Text', -apple-system, BlinkMacSystemFont,
-    'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'SFMono-Regular',
-    Consolas, monospace;
+  --font-sans: 'Inter Variable', 'Inter', Arial, sans-serif;
 
-  --bg: #f4f1e9;
-  --bg-deep: #ebe6da;
+  --red: #e30613;
+  --red-hover: #c90011;
+  --red-dark: #b4000e;
+  --red-tint: #fff1f2;
+  --red-border: #ffd6d9;
+
+  --ink: #222222;
+  --text: #555555;
+  --muted: #6b6b6b;
+
+  --line: #e4e4e4;
+  --line-strong: #d2d2d2;
+
+  --bg: #f4f4f4;
+  --bg-soft: #fafafa;
   --surface: #ffffff;
-  --surface-soft: #fbf9f4;
-  --surface-warm: #f7f1e4;
 
-  --ink: #18231e;
-  --ink-soft: #4d5d55;
-  --ink-muted: #5f6d65;
+  --yellow: #ffe486;
+  --yellow-soft: #fff7d8;
+  --yellow-ink: #654e08;
 
-  --line: #dcd6c9;
-  --line-soft: #eae5da;
+  --green: #2e7d32;
+  --green-bg: #edf7ed;
+  --green-border: #d2e8d2;
 
-  --brand: #15543f;
-  --brand-dark: #0d3b2c;
-  --brand-deep: #08271d;
-  --brand-tint: #e8f1eb;
-  --brand-bright: #cfe3d8;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.12);
 
-  --amber: #f3c46f;
-  --amber-strong: #d58a2b;
-  --amber-tint: #fbf0de;
-  --amber-ink: #6d460d;
+  --radius-sm: 6px;
+  --radius-btn: 8px;
+  --radius-card: 12px;
 
-  --success: #1d6a4e;
-  --success-tint: #e3f0e8;
-  --warning: #8a560c;
-  --warning-tint: #faebd2;
-
-  --shadow-card: 0 1px 2px rgba(16, 36, 28, 0.04),
-    0 18px 44px rgba(16, 36, 28, 0.06);
-  --shadow-button: 0 12px 28px rgba(13, 59, 44, 0.22);
-  --shadow-button-hover: 0 16px 32px rgba(13, 59, 44, 0.28);
-
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-
-  --container: 1180px;
-  --gutter: 24px;
+  --container: 1380px;
+  --gutter: 20px;
 }
 
 *,
@@ -58,18 +48,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 72px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: clip;
-  background:
-    radial-gradient(circle at 10% -12%, rgba(243, 196, 111, 0.18), transparent 34rem),
-    radial-gradient(circle at 100% 0%, rgba(21, 84, 63, 0.08), transparent 30rem),
-    var(--bg);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
@@ -126,12 +113,12 @@ svg {
 }
 
 ::selection {
-  background: var(--amber);
-  color: var(--ink);
+  background: var(--red);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-strong);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -153,16 +140,24 @@ svg {
   border: 0 !important;
 }
 
+.top-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
 .skip-link {
   position: fixed;
   top: 10px;
   left: 16px;
-  z-index: 200;
+  z-index: 300;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: var(--ink);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transform: translateY(-180%);
   transition: transform 0.18s ease;
@@ -173,124 +168,127 @@ svg {
 }
 
 .eyebrow {
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  color: var(--muted);
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.eyebrow--light {
-  color: rgba(248, 243, 232, 0.64);
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 5px;
+  padding: 5px 8px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 11.5px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
 
 .badge--success {
-  border-color: rgba(29, 106, 78, 0.12);
-  background: var(--success-tint);
-  color: var(--success);
+  border-color: var(--green-border);
+  background: var(--green-bg);
+  color: var(--green);
 }
 
 .badge--warning {
-  border-color: rgba(154, 98, 20, 0.12);
-  background: var(--warning-tint);
-  color: var(--warning);
+  border-color: #f1dc8e;
+  background: var(--yellow);
+  color: var(--yellow-ink);
 }
 
 .badge--neutral {
-  border-color: rgba(103, 117, 109, 0.12);
-  background: #f1eee6;
-  color: #56655c;
+  border-color: var(--line);
+  background: #f6f6f6;
+  color: #666;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 12px 18px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--radius-btn);
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 620;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .button--primary {
-  background: var(--brand);
-  box-shadow: var(--shadow-button);
-  color: #fbf7ee;
+  background: var(--red);
+  color: #fff;
 }
 
 .button--primary:hover:not(:disabled) {
-  background: var(--brand-dark);
-  box-shadow: var(--shadow-button-hover);
-  transform: translateY(-1px);
+  background: var(--red-hover);
+  box-shadow: 0 6px 16px rgba(227, 6, 19, 0.18);
 }
 
 .button--secondary {
-  border-color: #d8cfbd;
-  background: var(--surface-warm);
-  color: var(--brand-dark);
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .button--secondary:hover {
-  border-color: #c8bca4;
-  background: #fffdf8;
-  transform: translateY(-1px);
+  border-color: #b9b9b9;
+  background: var(--bg-soft);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
-  box-shadow: none;
   cursor: not-allowed;
-  opacity: 0.58;
-  transform: none;
+  opacity: 0.55;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--brand);
+  color: var(--red);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(21, 84, 63, 0.3);
+  text-decoration-color: rgba(227, 6, 19, 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
-    color 0.18s ease,
-    text-decoration-color 0.18s ease;
+    color 0.16s ease,
+    text-decoration-color 0.16s ease;
 }
 
 .text-link:hover {
-  color: var(--brand-dark);
+  color: var(--red-hover);
   text-decoration-color: currentColor;
+}
+
+.text-button {
+  padding: 0;
+  color: var(--red);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: var(--red-hover);
 }
 
 .icon {
@@ -299,10 +297,10 @@ svg {
 
 .panel {
   height: 100%;
-  padding: 28px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.88);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -315,17 +313,16 @@ svg {
 }
 
 .panel__title {
-  margin-top: 6px;
+  margin-top: 5px;
   color: var(--ink);
-  font-size: clamp(22px, 2.2vw, 27px);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .panel__lead {
   margin-top: 10px;
-  color: var(--ink-soft);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -336,15 +333,15 @@ svg {
   gap: 9px;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid var(--line-soft);
-  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
 
 .panel__footnote .icon {
   margin-top: 1px;
-  color: var(--brand);
+  color: var(--red);
 }
 
 @media (prefers-reduced-motion: reduce) {

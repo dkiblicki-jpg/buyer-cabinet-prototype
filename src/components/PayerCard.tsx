@@ -1,9 +1,17 @@
-import { PAYER } from '../data/order';
+import type { Payer } from '../api/types';
 import { Icon } from './Icon';
 
-export function PayerCard() {
+interface PayerCardProps {
+  payer: Payer;
+}
+
+export function PayerCard({ payer }: PayerCardProps) {
   return (
-    <section className="panel payer-card" aria-labelledby="payer-title">
+    <section
+      className="panel payer-card"
+      id="payer"
+      aria-labelledby="payer-title"
+    >
       <div className="panel__head">
         <div>
           <p className="eyebrow">Реквизиты</p>
@@ -14,32 +22,32 @@ export function PayerCard() {
         <span className="badge badge--neutral">Учебные данные</span>
       </div>
 
-      <p className="payer-card__name">{PAYER.name}</p>
+      <p className="payer-card__name">{payer.name}</p>
 
       <dl className="requisites">
         <div className="requisites__item">
           <dt>ИНН</dt>
-          <dd>{PAYER.inn}</dd>
+          <dd>{payer.inn}</dd>
         </div>
         <div className="requisites__item">
           <dt>КПП</dt>
-          <dd>{PAYER.kpp}</dd>
+          <dd>{payer.kpp}</dd>
         </div>
         <div className="requisites__item requisites__item--wide">
           <dt>Адрес</dt>
-          <dd>{PAYER.address}</dd>
+          <dd>{payer.address}</dd>
         </div>
         <div className="requisites__item requisites__item--wide">
           <dt>Email</dt>
           <dd>
-            <a href={`mailto:${PAYER.email}`}>{PAYER.email}</a>
+            <a href={`mailto:${payer.email}`}>{payer.email}</a>
           </dd>
         </div>
       </dl>
 
       <div className="panel__footnote payer-card__note">
         <Icon name="shield" size={16} />
-        <p>{PAYER.note}</p>
+        <p>{payer.note}</p>
       </div>
     </section>
   );

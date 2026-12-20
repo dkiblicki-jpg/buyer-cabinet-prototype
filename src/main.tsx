@@ -1,11 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/golos-text';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/inter';
 import App from './App';
 import './styles/tokens.css';
-import './styles/demo-bar.css';
 import './styles/layout.css';
+import './styles/demo-bar.css';
 import './styles/status.css';
 import './styles/items.css';
 import './styles/details.css';

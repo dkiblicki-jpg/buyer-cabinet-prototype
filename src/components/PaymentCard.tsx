@@ -1,12 +1,9 @@
-import {
-  getPublicInvoiceUrl,
-  type PaymentState,
-  type ScenarioView,
-} from '../domain/order';
+import { invoiceDownloadUrl } from '../api/client';
+import type { OrderView } from '../api/types';
 import { Icon } from './Icon';
 
 interface PaymentCardProps {
-  view: ScenarioView;
+  view: OrderView;
 }
 
 function getBadgeClass(tone: 'neutral' | 'warning' | 'success'): string {
@@ -15,24 +12,15 @@ function getBadgeClass(tone: 'neutral' | 'warning' | 'success'): string {
   return 'badge badge--neutral';
 }
 
-function getDownloadLabel(state: PaymentState): string {
-  switch (state) {
-    case 'preliminary':
-      return 'Скачать предварительный счёт';
-    case 'awaiting_payment':
-      return 'Скачать счёт для оплаты';
-    case 'paid':
-      return 'Скачать счёт PDF';
-    case 'not_issued':
-      return 'Счёт ещё не сформирован';
-  }
-}
-
 export function PaymentCard({ view }: PaymentCardProps) {
   const { invoice, payment } = view;
 
   return (
-    <section className="panel payment-card" aria-labelledby="payment-title">
+    <section
+      className="panel payment-card"
+      id="payment"
+      aria-labelledby="payment-title"
+    >
       <div className="panel__head">
         <div>
           <p className="eyebrow">Оплата</p>
@@ -62,16 +50,16 @@ export function PaymentCard({ view }: PaymentCardProps) {
 
           <div className="invoice-box__actions">
             <a
-              className="button button--secondary invoice-box__button"
-              href={getPublicInvoiceUrl(invoice.file)}
+              className="button button--primary invoice-box__button"
+              href={invoiceDownloadUrl(view.number)}
               download={invoice.downloadName}
             >
               <Icon name="download" size={17} />
-              <span>{getDownloadLabel(payment.state)}</span>
+              <span>{invoice.downloadLabel}</span>
             </a>
             <a
               className="text-link"
-              href={getPublicInvoiceUrl(invoice.file)}
+              href={invoiceDownloadUrl(view.number)}
               target="_blank"
               rel="noreferrer"
             >
@@ -101,7 +89,7 @@ export function PaymentCard({ view }: PaymentCardProps) {
       )}
 
       <div className="panel__footnote payment-card__rule">
-        <Icon name="card" size={16} />
+        <Icon name="shield" size={16} />
         <p>Оплата — отдельный процесс. Она не заменяет этап обработки заявки.</p>
       </div>
     </section>

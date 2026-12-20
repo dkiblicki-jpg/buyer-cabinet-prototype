@@ -1,22 +1,31 @@
 import { useEffect, useRef } from 'react';
-import { STAGES, type ScenarioId } from '../domain/order';
+import type { ScenarioId, StageView } from '../api/types';
 
 interface DemoBarProps {
-  scenario: ScenarioId;
+  stages: StageView[];
+  current: ScenarioId;
+  pending: ScenarioId | null;
+  demoMode: boolean;
   onChange: (scenario: ScenarioId) => void;
 }
 
 /**
- * Отдельная панель прототипа. Она намеренно не выглядит частью кабинета:
- * проверяющий сразу видит, что состояния можно переключать.
+ * Панель прототипа. Намеренно отделена от интерфейса кабинета:
+ * проверяющий сразу видит, что состояния переключаются.
  */
-export function DemoBar({ scenario, onChange }: DemoBarProps) {
+export function DemoBar({
+  stages,
+  current,
+  pending,
+  demoMode,
+  onChange,
+}: DemoBarProps) {
   const optionsRef = useRef<HTMLDivElement>(null);
   const activeButtonRef = useRef<HTMLButtonElement>(null);
 
   // На узких экранах панель превращается в горизонтальную ленту.
-  // Держим активный сценарий в видимой области, чтобы его название
-  // не обрезалось, в том числе после загрузки веб-шрифтов.
+  // Держим активный сценарий в видимой области, в том числе после
+  // загрузки веб-шрифтов.
   useEffect(() => {
     let cancelled = false;
 
@@ -31,14 +40,11 @@ export function DemoBar({ scenario, onChange }: DemoBarProps) {
       const containerRect = container.getBoundingClientRect();
       const activeRect = active.getBoundingClientRect();
       const isOutside =
-        activeRect.left < containerRect.left || activeRect.right > containerRect.right;
+        activeRect.left < containerRect.left ||
+        activeRect.right > containerRect.right;
       if (!isOutside) return;
 
-      // Прижимаем активный сценарий к левому краю ленты: так слева
-      // не остаётся обрезанного «хвоста» предыдущей кнопки, а справа
-      // виден край следующей — это подсказывает, что лента прокручивается.
-      const target =
-        container.scrollLeft + activeRect.left - containerRect.left - 2;
+      const target = container.scrollLeft + activeRect.left - containerRect.left - 2;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       container.scrollTo({
@@ -54,7 +60,7 @@ export function DemoBar({ scenario, onChange }: DemoBarProps) {
       cancelled = true;
       window.cancelAnimationFrame(frame);
     };
-  }, [scenario]);
+  }, [current, stages]);
 
   return (
     <aside className="demo-bar" aria-label="Демо-режим прототипа">
@@ -69,16 +75,22 @@ export function DemoBar({ scenario, onChange }: DemoBarProps) {
           className="demo-bar__options"
           role="group"
           aria-label="Выберите состояние обработки заявки"
+          aria-busy={pending !== null}
         >
-          {STAGES.map((stage, index) => {
-            const isActive = stage.id === scenario;
+          {stages.map((stage, index) => {
+            const isActive = stage.id === current;
+            const isPending = pending === stage.id;
+
             return (
               <button
                 key={stage.id}
                 ref={isActive ? activeButtonRef : undefined}
                 type="button"
-                className={`demo-chip${isActive ? ' demo-chip--active' : ''}`}
+                className={`demo-chip${isActive ? ' demo-chip--active' : ''}${
+                  isPending ? ' demo-chip--pending' : ''
+                }`}
                 aria-pressed={isActive}
+                disabled={pending !== null || !demoMode}
                 onClick={() => onChange(stage.id)}
               >
                 <span className="demo-chip__number" aria-hidden="true">
@@ -90,7 +102,13 @@ export function DemoBar({ scenario, onChange }: DemoBarProps) {
           })}
         </div>
 
-        <span className="demo-bar__note">Данные учебные</span>
+        <span className="demo-bar__note">
+          {pending
+            ? 'Обновляем…'
+            : demoMode
+              ? 'Данные учебные'
+              : 'Демо отключено'}
+        </span>
       </div>
     </aside>
   );

@@ -4,7 +4,7 @@ interface BrandMarkProps {
 }
 
 /**
- * Знак «два яруса»: стилизованные короба/слои поставки.
+ * Знак «два яруса»: стилизованные короба поставки.
  * Тот же знак используется в favicon.
  */
 export function BrandMark({ size = 40, className }: BrandMarkProps) {
@@ -18,9 +18,9 @@ export function BrandMark({ size = 40, className }: BrandMarkProps) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="64" height="64" rx="16" fill="#15543F" />
-      <rect x="15" y="20" width="34" height="11" rx="3" fill="#F8F1E3" />
-      <rect x="20" y="35" width="24" height="10" rx="3" fill="#F7C66F" />
+      <rect width="64" height="64" rx="8" fill="#E30613" />
+      <rect x="15" y="20" width="34" height="11" rx="2" fill="#FFFFFF" />
+      <rect x="20" y="35" width="24" height="10" rx="2" fill="#FFE08A" />
     </svg>
   );
 }

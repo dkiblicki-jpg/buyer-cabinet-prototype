@@ -1,2 +1,0 @@
-# Нужен только для пересборки PDF-счетов: npm run generate:invoices
-reportlab>=4.0,<6

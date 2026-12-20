@@ -7,7 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://127.0.0.1:8787',
     trace: 'on-first-retry',
   },
   projects: [
@@ -17,8 +17,15 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    command: 'npm run start',
+    url: 'http://127.0.0.1:8787/api/health',
     reuseExistingServer: !process.env.CI,
+    env: {
+      HOST: '127.0.0.1',
+      PORT: '8787',
+      DATABASE_PATH: ':memory:',
+      DEMO_MODE: 'true',
+      SERVE_FRONTEND: 'true',
+    },
   },
 });

@@ -1,0 +1,16 @@
+services:
+  cabinet:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: 8787
+      DEMO_MODE: "true"
+      SERVE_FRONTEND: "true"
+      CORS_ORIGIN: "*"
+    volumes:
+      - cabinet-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  cabinet-data:

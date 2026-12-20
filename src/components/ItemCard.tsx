@@ -1,4 +1,5 @@
-import { formatKopecks, type OrderItem } from '../domain/order';
+import type { OrderItem } from '../api/types';
+import { formatKopecks } from '../lib/format';
 import { Icon } from './Icon';
 
 function positionLabel(id: number): string {
