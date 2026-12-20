@@ -1,0 +1,32 @@
+services:
+  cabinet:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 8787
+      DEMO_MODE: "true"
+      SERVE_FRONTEND: "true"
+      CORS_ORIGIN: "${CORS_ORIGIN:-*}"
+    volumes:
+      - cabinet-data:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - cabinet
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: "${APP_DOMAIN}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  cabinet-data:
+  caddy-data:
+  caddy-config:
