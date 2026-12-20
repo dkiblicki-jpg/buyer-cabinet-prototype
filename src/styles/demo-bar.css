@@ -1,0 +1,125 @@
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #dbd1bf;
+  background: rgba(247, 242, 231, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 24px rgba(24, 35, 30, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+.demo-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 0;
+}
+
+.demo-bar__label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-bar__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.demo-bar__caption {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.demo-bar__options {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.demo-chip:hover {
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--ink);
+}
+
+.demo-chip--active {
+  background: var(--brand);
+  box-shadow: 0 6px 16px rgba(13, 59, 44, 0.18);
+  color: #fff;
+}
+
+.demo-chip--active:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.demo-chip__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.demo-chip--active .demo-chip__number {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.demo-bar__note {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

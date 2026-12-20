@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.ttf binary
+*.woff2 binary
+*.png binary
+
+# Исходные учебные файлы сохраняем байт-в-байт, без нормализации переводов строк.
+materials/order.json -text
+materials/positions.csv -text
